@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>MODHUB | Premium Mod Library</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&family=Bebas+Neue&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+        :root {
+      --p: #06b6d4;
+      --p2: #0891b2;
+      --g: #8b5cf6;
+      --accent: #67e8f9;
+      --bg: #09090b;
+      --bg2: #0f0f13;
+      --bg3: #18181b;
+      --card: #141417;
+      --card2: #1c1c21;
+      --border: #27272a;
+      --border2: #3f3f46;
+      --text: #fafafa;
+      --text2: #a1a1aa;
+      --muted: #71717a;
+      --ease: cubic-bezier(0.25, 1, 0.35, 1);
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.15;
+    }
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .orb1 { width: 80vw; height: 80vh; background: rgba(6, 182, 212, 0.2); left: -10vw; top: -10vh; animation: aurora1 20s infinite alternate ease-in-out; }
+    .orb2 { width: 70vw; height: 70vh; background: rgba(139, 92, 246, 0.2); right: -10vw; bottom: -10vh; animation: aurora2 25s infinite alternate ease-in-out; }
+    .orb3 { width: 60vw; height: 60vh; background: rgba(236, 72, 153, 0.15); left: 20vw; top: 20vh; animation: aurora3 22s infinite alternate ease-in-out; }
+    @keyframes aurora1 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(20vw, 15vh) scale(1.1); } }
+    @keyframes aurora2 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-20vw, -15vh) scale(1.2); } }
+    @keyframes aurora3 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(15vw, -20vh) scale(1.1); } }
+
+
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #intro::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      top: -2px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--g), transparent);
+      animation: scan 2s ease 0.4s forwards;
+      opacity: 0;
+    }
+    @keyframes scan {
+      0% {
+        top: -2px;
+        opacity: 1;
+      }
+      100% {
+        top: 100%;
+        opacity: 0;
+      }
+    }
+    #particle-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .intro-logo-wrap {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 28px;
+      opacity: 0;
+      transform: scale(0.3) rotate(-25deg);
+      transition: all 0.9s var(--ease);
+    }
+    .intro-logo-wrap.show {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+    .intro-logo {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, var(--p), var(--g));
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      color: white;
+    }
+    .ring {
+      position: absolute;
+      border-radius: 36px;
+      border: 2px solid;
+      animation: ringOut 2s ease infinite;
+    }
+    .ring1 {
+      inset: -10px;
+      border-color: rgba(6, 182, 212, 0.4);
+      box-shadow: 0 0 20px rgba(6,182,212,0.5);
+      animation-delay: 0s;
+    }
+    .ring2 {
+      inset: -20px;
+      border-radius: 44px;
+      border-color: rgba(103, 232, 249, 0.2);
+      box-shadow: 0 0 30px rgba(139,92,246,0.5);
+      animation-delay: 0.35s;
+    }
+    .ring3 {
+      inset: -32px;
+      border-radius: 54px;
+      border-color: rgba(139, 92, 246, 0.15);
+      animation-delay: 0.7s;
+    }
+    @keyframes ringOut {
+      0% {
+        opacity: 0.8;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.12);
+      }
+    }
+    .intro-chars {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.5rem, 20vw, 9rem);
+      letter-spacing: 6px;
+      line-height: 1;
+      position: relative;
+      z-index: 1;
+      display: flex;
+    }
+    .ichar {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(60px) rotateX(-90deg);
+      transition: all 0.55s var(--ease);
+      transform-origin: bottom center;
+    }
+    .ichar.accent {
+      color: var(--accent);
+    }
+    .ichar.vis {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+    }
+    #intro-sub {
+      font-size: 0.65rem;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 14px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.5s ease;
+      z-index: 1;
+      position: relative;
+    }
+    #intro-sub.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .ibar-wrap {
+      width: 200px;
+      height: 3px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 22px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+    .ibar-wrap.show {
+      opacity: 1;
+    }
+    #ibar {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--p), var(--accent), var(--g));
+      background-size: 200%;
+      transition: width 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: barShine 1.5s linear infinite;
+    }
+    @keyframes barShine {
+      0% {
+        background-position: 0%;
+      }
+      100% {
+        background-position: 200%;
+      }
+    }
+    #intro.exit {
+      animation: curtainUp 0.65s var(--ease) forwards;
+    }
+    @keyframes curtainUp {
+      to {
+        transform: translateY(-100%);
+      }
+    }
+    #ptrans {
+      position: fixed;
+      inset: 0;
+      z-index: 8000;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+    }
+    .ptbar {
+      flex: 1;
+      background: var(--p);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.32s var(--ease);
+    }
+    .ptbar:nth-child(2) {
+      background: var(--p2);
+      transition-delay: 0.04s;
+    }
+    .ptbar:nth-child(3) {
+      background: #155e75;
+      transition-delay: 0.08s;
+    }
+    #ptrans.in .ptbar {
+      transform: scaleY(1);
+    }
+    #ptrans.out .ptbar {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    
+    nav {
+      position: sticky; top: 16px; margin: 0 16px; padding: 10px 16px;
+      background: rgba(20, 20, 30, 0.6); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      display: flex; align-items: center; gap: 10px; z-index: 500;
+      transform: translateY(-100%); opacity: 0; transition: transform 0.6s var(--ease), opacity 0.6s var(--ease);
+    }
+
+    nav.vis {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .nav-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--p), var(--g));
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: white;
+      transition: transform 0.4s var(--ease);
+    }
+    .nav-brand:hover .nav-icon {
+      transform: rotate(15deg) scale(1.1);
+    }
+    .nav-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      color: var(--text);
+    }
+    .nav-name span {
+      color: var(--accent);
+    }
+    .search-wrap {
+      flex: 1;
+      max-width: 300px;
+      margin-left: 15px;
+      background: rgba(0,0,0,0.2); /* Clear background */
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .search-wrap:focus-within {
+      border-color: var(--p);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+    }
+    .search-wrap input {
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.78rem;
+      width: 100%;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .search-wrap input::placeholder {
+      color: var(--muted);
+    }
+    .btn-support {
+      margin-left: auto;
+      background: var(--card2);
+      color: var(--text2);
+      border: 1px solid var(--border2);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.25s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .btn-support:hover {
+      background: var(--p);
+      border-color: var(--p);
+      color: white;
+      transform: translateY(-1px);
+    }
+    #home-view {
+      position: relative;
+      z-index: 1;
+      padding-bottom: 80px;
+    }
+    .hero {
+      padding: 32px 18px 24px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(6, 182, 212, 0.12);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      margin-bottom: 14px;
+      opacity: 0;
+      transform: translateX(-14px);
+      transition: all 0.5s var(--ease);
+    }
+    .hero-badge.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 12vw, 6rem); line-height: 0.92; letter-spacing: 2px; margin-bottom: 14px; }
+    @keyframes gradientText { 0% { background-position: 0%; } 100% { background-position: 300%; } }
+
+    .hw {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.55s var(--ease);
+      background: linear-gradient(90deg, #06b6d4, #8b5cf6, #ec4899, #06b6d4);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: gradientText 8s linear infinite;
+    }
+    .hw.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hw.gr {
+      background: linear-gradient(135deg, var(--accent), var(--g));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.65;
+      max-width: 440px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: all 0.5s ease 0.25s;
+    }
+    .hero-desc.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 20px;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.45s var(--ease);
+    }
+    .stat.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.6rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .cats {
+      display: flex;
+      gap: 7px;
+      padding: 0 16px 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar {
+      display: none;
+    }
+    .cat-btn {
+      background: rgba(0,0,0,0.2); /* Clear background */
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .cat-btn.active,
+    .cat-btn:hover {
+      background: var(--p);
+      border-color: var(--p);
+      color: white;
+    }
+    .sec-label {
+      padding: 0 18px 12px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      padding: 0 18px;
+    }
+    @media(min-width:600px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        padding: 0 20px;
+      }
+    }
+    @media(min-width:768px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+    }
+    @media(min-width:900px) {
+      .grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+    @media(min-width:1100px) {
+      .grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+    @media(min-width:1400px) {
+      .grid {
+        grid-template-columns: repeat(7, 1fr);
+      }
+    }
+    .skel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .skel-img {
+      width: 100%;
+      aspect-ratio: 1;
+      background: rgba(0,0,0,0.2); /* Clear background */
+      position: relative;
+      overflow: hidden;
+    }
+    .skel-img::after,
+    .skel-ln::after,
+    .skel-sm::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.045), transparent);
+      background-size: 200%;
+      animation: shim 1.4s ease infinite;
+    }
+    @keyframes shim {
+      0% {
+        background-position: -200%;
+      }
+      100% {
+        background-position: 200%;
+      }
+    }
+    .skel-body {
+      padding: 9px 9px 11px;
+    }
+    .skel-ln {
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.2); /* Clear background */
+      width: 65%;
+      margin-bottom: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+    .skel-sm {
+      height: 6px;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.2); /* Clear background */
+      width: 42%;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card {
+      background: rgba(30, 30, 40, 0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      overflow: hidden; cursor: pointer; position: relative; opacity: 0;
+      transform: translateY(40px) scale(0.92);
+      transition: opacity 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .card.vis {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .card:active {
+      transform: scale(0.93);
+    }
+    @media(hover:hover) {
+      
+      .card:hover { transform: translateY(-8px) scale(1.02); border-color: rgba(255,255,255,0.25); background: rgba(45, 45, 60, 0.7); box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(6,182,212,0.1); }
+
+      .card:hover .card-img {
+        transform: scale(1.09);
+      }
+      .card:hover .cglow {
+        opacity: 1;
+      }
+    }
+    .cglow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.13), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .card-img-wrap {
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 1;
+    }
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: rgba(0,0,0,0.2); /* Clear background */
+      transition: transform 0.55s var(--ease);
+    }
+    .card-body {
+      padding: 9px 9px 11px;
+      position: relative;
+      z-index: 2;
+    }
+    .card-cat {
+      color: var(--accent);
+      font-size: 0.57rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 3px;
+    }
+    .card-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 7px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .card-badge {
+      color: var(--g);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(103, 232, 249, 0.28);
+      transform: scale(0);
+      pointer-events: none;
+      animation: rip 0.6s ease-out forwards;
+    }
+    @keyframes rip {
+      to {
+        transform: scale(4.5);
+        opacity: 0;
+      }
+    }
+    .empty {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+    .empty i {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      display: block;
+      opacity: 0.3;
+    }
+    .footer {
+      text-align: center;
+      padding: 40px 20px 20px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      line-height: 1.8;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.6s var(--ease);
+    }
+    .footer.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .footer-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    #app-view {
+      display: none;
+      position: relative;
+      z-index: 1;
+      padding-bottom: 80px;
+    }
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 32px 16px 16px;
+      width: fit-content;
+      transition: all 0.22s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .back-btn:hover {
+      background: var(--card);
+      border-color: var(--border2);
+      color: var(--text);
+    }
+    .detail-wrap {
+      padding: 0 16px;
+    }
+    .dtop {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 22px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.55s var(--ease);
+    }
+    .dtop.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .detail-img {
+      width: 110px;
+      height: 110px;
+      border-radius: 24px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border2);
+      background: rgba(0,0,0,0.2); /* Clear background */
+      transition: transform 0.4s var(--ease);
+    }
+    @media(min-width:480px) {
+      .detail-img {
+        width: 130px;
+        height: 130px;
+      }
+    }
+    .detail-img:hover {
+      transform: scale(1.05) rotate(1.5deg);
+    }
+    .dmeta {
+      flex: 1;
+      padding-top: 4px;
+    }
+    .dname {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.5rem, 6vw, 2.2rem);
+      letter-spacing: 1px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .dcat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(6, 182, 212, 0.12);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      margin-bottom: 10px;
+    }
+    .dsize {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .dtags {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .tag {
+      background: rgba(0,0,0,0.2); /* Clear background */
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tag.g {
+      color: var(--g);
+      border-color: rgba(139, 92, 246, 0.25);
+      background: rgba(139, 92, 246, 0.08);
+    }
+    .dabout {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.5s var(--ease) 0.07s;
+    }
+    .dabout.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .dabout-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .ddesc {
+      color: var(--text2);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+    .dfeats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: all 0.5s var(--ease) 0.13s;
+    }
+    .dfeats.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .feat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.25s;
+    }
+    .feat:hover {
+      border-color: var(--p);
+    }
+    .feat i {
+      font-size: 0.85rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .feat span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text2);
+    }
+    .dl-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--p), #0891b2);
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.5s var(--ease) 0.19s, transform 0.5s var(--ease) 0.19s, box-shadow 0.3s;
+    }
+    .dl-btn.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .dl-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .dl-btn:hover {
+      box-shadow: 0 16px 45px rgba(6, 182, 212, 0.45);
+      transform: translateY(-2px) !important;
+    }
+    .dl-btn:hover::before {
+      opacity: 1;
+    }
+    .dl-btn:active {
+      transform: scale(0.97) !important;
+    }
+    .dl-btn::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 18px;
+      border: 2px solid rgba(6, 182, 212, 0.45);
+      animation: dlring 2.5s ease infinite;
+    }
+    @keyframes dlring {
+      0%,
+      100% {
+        opacity: 0;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.65;
+        transform: scale(1.025);
+      }
+    }
+    .modal-ov {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 9998;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-ov.open {
+      display: flex;
+    }
+    .modal-box {
+      background: var(--card2);
+      border: 1px solid var(--border2);
+      border-radius: 24px;
+      padding: 30px 24px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      animation: mpop 0.45s var(--ease);
+    }
+    @keyframes mpop {
+      from {
+        opacity: 0;
+        transform: scale(0.78) translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .modal-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--p), var(--g));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: white;
+      margin: 0 auto 16px;
+    }
+    .modal-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+    .modal-email {
+      display: block;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1px dashed var(--border2);
+      padding: 13px;
+      border-radius: 12px;
+      text-decoration: none;
+      margin-bottom: 16px;
+      word-break: break-all;
+      background: rgba(0,0,0,0.2); /* Clear background */
+      transition: border-color 0.2s;
+    }
+    .modal-email:hover {
+      border-color: var(--accent);
+    }
+    .modal-close {
+      background: var(--p);
+      color: white;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      font-size: 0.85rem;
+      transition: all 0.25s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .modal-close:hover {
+      background: var(--p2);
+      transform: translateY(-1px);
+    }
+    .scrollrev {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+    .scrollrev.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #auth-screen {
+      position: absolute; inset: 0; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.5s var(--ease);
+    }
+    #auth-screen.fade-out { opacity: 0; pointer-events: none; }
+    .auth-card {
+      background: rgba(28, 28, 40, 0.6);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border2);
+      padding: 40px; border-radius: 24px;
+      text-align: center; max-width: 360px; width: 90%;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      transform: translateY(20px); opacity: 0;
+      animation: authFadeIn 0.8s var(--ease) forwards 0.2s;
+    }
+    @keyframes authFadeIn { to { transform: translateY(0); opacity: 1; } }
+    .auth-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--p), var(--g));
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; color: white; margin: 0 auto 20px;
+    }
+    .auth-card h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px; margin-bottom: 8px; }
+    .auth-card p { color: var(--muted); font-size: 0.85rem; margin-bottom: 24px; }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-wrap: wrap;
+      }
+      #theme-toggle {
+        order: 2;
+        margin-left: 0 !important;
+        margin-top: 10px;
+      }
+      .search-wrap {
+        order: 3;
+        flex: 1;
+        max-width: none;
+        margin-left: 10px;
+        margin-top: 10px;
+        min-width: 200px;
+      }
+    }
+  
+    body.light-theme {
+      --bg: #f8fafc; --bg2: #ffffff; --bg3: #f1f5f9;
+      --card: rgba(255, 255, 255, 0.7); --card2: #ffffff;
+      --border: rgba(0, 0, 0, 0.1); --border2: rgba(0, 0, 0, 0.15);
+      --text: #0f172a; --text2: #334155; --muted: #64748b;
+    }
+    body.light-theme nav { background: rgba(255, 255, 255, 0.6); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+    body.light-theme .card { background: rgba(255, 255, 255, 0.7); box-shadow: 0 4px 20px rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.05); }
+    body.light-theme .card:hover { background: rgba(255, 255, 255, 0.95); box-shadow: 0 20px 40px rgba(0,0,0,0.1), 0 0 20px rgba(6,182,212,0.15); border-color: rgba(0,0,0,0.1); }
+    body.light-theme .search-wrap { background: #ffffff; }
+    body.light-theme .cat-btn { background: #ffffff; border-color: rgba(0,0,0,0.1); color: #334155; }
+    body.light-theme .cat-btn.active { background: #0f172a; color: #ffffff; }
+    body.light-theme #intro { background: #f8fafc; }
+    body.light-theme .orb1 { background: rgba(6, 182, 212, 0.25); }
+    body.light-theme .orb2 { background: rgba(139, 92, 246, 0.25); }
+    body.light-theme .orb3 { background: rgba(236, 72, 153, 0.2); }
+  </style>
+</head>
+<body>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div id="ptrans">
+    <div class="ptbar"></div>
+    <div class="ptbar"></div>
+    <div class="ptbar"></div>
+  </div>
+  <div id="intro">
+    <canvas id="particle-canvas"></canvas>
+    <div id="auth-screen" style="display:none;">
+      <div class="auth-card">
+        <div class="auth-icon"><i class="fas fa-lock"></i></div>
+        <h2>Welcome to ModHub</h2>
+        <p>Sign in to access premium mods</p>
+        <button id="auth-login-btn-main" class="dl-btn show">
+          <i class="fab fa-google"></i> Login with Google
+        </button>
+      </div>
+    </div>
+    <div class="intro-logo-wrap" id="ilogo">
+      <div class="ring ring1"></div>
+      <div class="ring ring2"></div>
+      <div class="ring ring3"></div>
+      <div class="intro-logo"><img src="images/modhub_logo.png" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;" alt="ModHub Logo"></div>
+    </div>
+    <div class="intro-chars" id="ichars"></div>
+    <div id="intro-sub">Premium Mod Library</div>
+    <div class="ibar-wrap" id="ibar-wrap">
+      <div id="ibar"></div>
+    </div>
+  </div>
+  <div class="modal-ov" id="modal-contact">
+    <div class="modal-box">
+      <div class="modal-icon"><i class="fas fa-headset"></i></div>
+      <div class="modal-title">Support Hub</div>
+      <a class="modal-email" href="mailto:mdsamirakhtar413@gmail.com">mdsamirakhtar413@gmail.com</a>
+      <button class="modal-close" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+  <nav id="main-nav">
+    <div class="nav-brand" onclick="goHome()">
+      <div class="nav-icon"><img src="images/modhub_logo.png" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;" alt="ModHub Logo"></div>
+      <div class="nav-name">MOD<span>HUB</span></div>
+    </div>
+    <div class="search-wrap">
+      <i class="fas fa-search" style="color:var(--muted);font-size:0.72rem;flex-shrink:0;"></i>
+      <input id="search-input" type="text" placeholder="Search mods...">
+    </div>
+    <button class="btn-support" onclick="openModal()" style="margin-left:auto;">
+      <i class="fas fa-headset"></i><span>Support</span>
+    </button>
+    <button class="btn-support" id="auth-btn" style="margin-left:10px;">
+      <i class="fab fa-google"></i><span id="auth-text">Login</span>
+    </button>
+    <button class="btn-support" id="theme-toggle" onclick="toggleTheme()" style="margin-left:10px; width:34px; justify-content:center; padding:5px 0;">
+      <i class="fas fa-sun" id="theme-icon" style="margin:0;"></i>
+    </button>
+  </nav>
+  <div id="home-view">
+    <section class="hero">
+      <div class="hero-badge" id="hero-badge"><i class="fas fa-bolt"></i> Verified by Samir</div>
+      <h1 class="hero-title" id="hero-title"></h1>
+      <p class="hero-desc" id="hero-desc">Ad-free. Fully unlocked. A curated library of high-performance premium mods.
+      </p>
+      <div class="hero-stats">
+        <div class="stat" style="transition-delay:0.05s"><span class="stat-num">15+</span><span
+            class="stat-label">Mods</span></div>
+        <div class="stat" style="transition-delay:0.12s"><span class="stat-num">100%</span><span
+            class="stat-label">Free</span></div>
+        <div class="stat" style="transition-delay:0.19s"><span class="stat-num">PRO</span><span
+            class="stat-label">Unlocked</span></div>
+      </div>
+    </section>
+    <div class="cats" id="cats-wrap"></div>
+    <div class="sec-label" id="sec-label">All Apps</div>
+    <div class="grid" id="main-grid"></div>
+    <div class="footer" id="footer">
+      <div class="footer-title">Thank You for Visiting!</div>
+      Handcrafted for Premium Users &middot; Made by Samir
+      <div style="margin-top:8px; font-weight:600; color:var(--text2);">More apps coming soon...</div>
+      <div style="margin-top:14px;">
+        <a href="https://www.instagram.com/akhtar_samir_29?igsh=MWZhazxcmkybm96cQ%3D%3D" target="_blank"
+          style="color:var(--accent); text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:6px; font-size:0.85rem; transition:opacity 0.2s;"
+          onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+          <i class="fab fa-instagram" style="font-size:1.1rem;"></i> Follow us on Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+  <div id="app-view">
+    <button class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back to Library</button>
+    <div class="detail-wrap" id="detail-content"></div>
+  </div>
+  <script type="importmap">
+    {
+      "imports": {
+        "firebase/app": "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js",
+        "firebase/analytics": "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js",
+        "firebase/auth": "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"
+      }
+    }
+  </script>
+  <script>
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle('light-theme');
+      document.getElementById('theme-icon').className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      if(localStorage.getItem('theme') === 'light') {
+        document.body.classList.add('light-theme');
+        const icon = document.getElementById('theme-icon');
+        if(icon) icon.className = 'fas fa-moon';
+      }
+    });
+  </script>
+  <script type="module">
+    import { initializeApp } from "firebase/app";
+    import { getAnalytics } from "firebase/analytics";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "firebase/auth";
+    const firebaseConfig = {
+      apiKey: "AIzaSyC81up5yZ4gTUCIc3-UpAsOyV4PkuCa68w",
+      authDomain: "mod-hubb.firebaseapp.com",
+      projectId: "mod-hubb",
+      storageBucket: "mod-hubb.firebasestorage.app",
+      messagingSenderId: "129507371610",
+      appId: "1:129507371610:web:c9a52e6edcded0fd9d0663",
+      measurementId: "G-QVVBJM3M6R"
+    };
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    const authBtn = document.getElementById("auth-btn");
+    const authText = document.getElementById("auth-text");
+    const authScreen = document.getElementById("auth-screen");
+    const authLoginBtnMain = document.getElementById("auth-login-btn-main");
+    let hasRunIntro = false;
+    window.addEventListener('load', () => {
+      if (typeof window.startParticles === 'function') {
+        window.startParticles();
+      }
+    });
+    if (authBtn) {
+      authBtn.addEventListener("click", () => {
+        if (auth.currentUser) {
+          signOut(auth).catch((error) => console.error("Sign out error", error));
+        } else {
+          signInWithPopup(auth, provider).catch((error) => console.error("Sign in error", error));
+        }
+      });
+    }
+    if (authLoginBtnMain) {
+      authLoginBtnMain.addEventListener("click", () => {
+        signInWithPopup(auth, provider).catch((error) => console.error("Sign in error", error));
+      });
+    }
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        if (authText) authText.innerText = "Logout";
+        if (authScreen) {
+          authScreen.classList.add("fade-out");
+          setTimeout(() => {
+            authScreen.style.display = "none";
+          }, 500);
+        }
+        if (!hasRunIntro) {
+          hasRunIntro = true;
+          setTimeout(() => {
+            if (typeof window.runIntro === 'function') {
+              window.runIntro();
+            }
+          }, 300);
+        }
+      } else {
+        if (authText) authText.innerText = "Login";
+        if (authScreen) {
+          authScreen.style.display = "flex";
+          authScreen.classList.remove("fade-out");
+        }
+        hasRunIntro = false;
+      }
+    });
+  </script>
+  <script>
+    const apps = [
+      { id: 1, name: "Spotify Premium", cat: "Music", img: "images/spotify.jpg", apk: "https://drive.google.com/uc?export=download&id=1ouMHWserX3UDqRrc5L9KxGMywFODU1yO", desc: "Experience music without limits. Enjoy ad-free listening, offline playback, and ultra-high-quality 320kbps audio — all premium features fully enabled." },
+      { id: 2, name: "TeraBox Pro", cat: "Cloud", img: "images/download.jpg", apk: "https://drive.google.com/uc?export=download&id=1nSZKBPp36Mob83mbe4_hwhyvYKEBlLWN", desc: "2TB of permanent cloud storage with high-speed downloads and a completely ad-free experience. Store and access everything from anywhere." },
+      { id: 3, name: "Cricify Live", cat: "Sports", img: "images/Cricfy-Tv.jpg", apk: "https://drive.google.com/uc?export=download&id=1HoX9GOBLjaicJw5uEODK6HuOXKeBBNWk", desc: "Watch cricket live in 1080p HD with zero latency and real-time ball-by-ball commentary. Never miss a match." },
+      { id: 4, name: "CapCut Pro", cat: "Video", img: "images/capcut-app-featured.jpg", apk: "https://drive.google.com/uc?export=download&id=1veC7IGXW5JGSh_gJFs5crV7rlRuPu8T4", desc: "Professional video editing made easy. All premium effects unlocked. Export in 4K without watermarks." },
+      { id: 5, name: "MovieBox+", cat: "Movies", img: "images/moviebox.jpg", apk: "https://drive.google.com/uc?export=download&id=1cGXwzd3wsuNToav35Dn6nEvxb6wYoJhT", desc: "Your personal cinema. Stream the latest global blockbusters in 4K resolution. No subscriptions, no ads — just movies." },
+      { id: 6, name: "YouTube Premium", cat: "Video", img: "images/youtube.jpg", apk: "https://drive.google.com/uc?export=download&id=1jdoOcnTwhNvympPB4-oRVpuWgm-N8uux", desc: "Ad-free viewing, background play, Picture-in-Picture, and an integrated video and audio downloader. The full Premium experience." },
+      { id: 7, name: "VidMate Pro", cat: "Tools", img: "images/vidmate-featured-image.jpg", apk: "https://drive.google.com/uc?export=download&id=1KWoYRQZowjAPwodT0mYEwFitvr8_jEBs", desc: "The fastest downloader for the modern web. Grab videos in any quality from any platform in seconds." },
+      { id: 8, name: "PicsArt Gold", cat: "Design", img: "images/picksart.jpg", apk: "https://drive.google.com/uc?export=download&id=1ceVV6OZTI6IoD0FsBcgC18KFkdGY7qbI", desc: "Unleash your creativity with Gold tools. Premium fonts, AI object removal, exclusive stickers, and all effects unlocked." },
+      { id: 9, name: "Truecaller Gold", cat: "Security", img: "images/TrueCaller logo.jpg", apk: "https://drive.google.com/uc?export=download&id=1oFnsDXtyr7fqPe6DvuXaoBl3EzkJULTA", desc: "Identify every call with the Gold Badge. Advanced spam blocking, contact requests, and a clean ad-free interface." },
+      { id: 10, name: "MXPlayer Pro", cat: "Video", img: "images/mxplayer.jpg", apk: "https://drive.google.com/uc?export=download&id=1BDS1bRavVCBxIP5tE214vf8dxkevc9YO", desc: "The king of media players. Ad-free playback with full AC3 and DTS audio codec support and hardware acceleration." },
+      { id: 11, name: "Kinemaster Pro", cat: "Video", img: "images/kinemaster.jpg", apk: "https://drive.google.com/uc?export=download&id=12Ivsyc_aiWZmwvu1zmKUuHGpg92ujC0Y", desc: "Multi-layer video production on mobile. No watermarks, premium assets store unlocked, and all editing tools enabled." },
+      { id: 12, name: "Snaptube VIP", cat: "Tools", img: "images/snaptube.jpg", apk: "https://drive.google.com/uc?export=download&id=1_v84uiHz7vVAh50hyIbN6CfbZSlrZTB5", desc: "Convert videos to high-quality MP3 instantly and batch-download files from 50+ platforms." },
+      { id: 13, name: "Call Bomber", cat: "Prank", img: "images/callbomber.jpg", apk: "https://drive.google.com/uc?export=download&id=1R_7KVjNaTz5gmVI_UJANuUzChTkZ8rwO", desc: "Prank utility for SMS and call blasts. For entertainment and prank purposes only. Use responsibly." },
+      { id: 14, name: "App Lock Premium", cat: "Security", img: "images/applock.jpg", apk: "https://drive.google.com/uc?export=download&id=1maamv-IEWMajJg6uYzlaSZaX6JhEv509", desc: "Secure your apps and privacy. Pro features unlocked, including intruder selfie and advanced themes without ads." },
+      { id: 15, name: "Telegram Premium", cat: "Social", img: "images/telegram.jpg", apk: "https://drive.google.com/uc?export=download&id=1J_szrAOSUvFzRt6GsZQcInYTCGWX48C7", desc: "Enjoy Telegram Premium with doubled limits, faster download speeds, exclusive stickers, and zero advertisements." },
+      { id: 16, name: "Alight Motion Pro", cat: "Video", img: "images/alightmotion.jpg", apk: "https://drive.google.com/uc?export=download&id=1FOmcIg3aNtdJGdaoaeuaBM8uF-zhCoZd", desc: "Professional motion graphics, visual effects, and video compositing on your phone." },
+      { id: 17, name: "imo Premium", cat: "Social", img: "images/imo.jpg", apk: "https://drive.google.com/uc?export=download&id=15ADF6x5ErQWjveXGNTrd3zjU7jdTaAgP", desc: "Premium imo experience with ad-free messaging, high quality video calls, and exclusive features." },
+      { id: 18, name: "Proton VPN Premium", cat: "Security", img: "images/protonvpn.jpg", apk: "https://drive.google.com/uc?export=download&id=1Z7oYPAoOAzJbzpZTdIzfL0LZ65fEu_EV", desc: "Secure and private internet access with high-speed premium servers worldwide." },
+      { id: 19, name: "Remini Pro", cat: "Photography", img: "images/remini.jpg", apk: "https://drive.google.com/uc?export=download&id=1TeSPxRpqH_UGV_7nmsevdCLTjed2nGC6", desc: "AI photo enhancer. Restore old photos and enhance images to stunning HD quality." }
+    ];
+    let activeCat = 'All', introDone = false;
+    function startParticles() {
+      const c = document.getElementById('particle-canvas');
+      const ctx = c.getContext('2d');
+      let W = c.width = window.innerWidth, H = c.height = window.innerHeight;
+      const cols = ['rgba(124,58,237,', 'rgba(167,139,250,', 'rgba(16,185,129,'];
+      const pts = Array.from({ length: 60 }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() * 1.8 + 0.4,
+        vx: (Math.random() - .5) * .55, vy: (Math.random() - .5) * .55,
+        c: cols[Math.floor(Math.random() * 3)],
+        a: Math.random() * .5 + .15
+      }));
+      function frame() {
+        ctx.clearRect(0, 0, W, H);
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.c + p.a + ')'; ctx.fill();
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > W) p.vx *= -1;
+          if (p.y < 0 || p.y > H) p.vy *= -1;
+          for (let j = i + 1; j < pts.length; j++) {
+            const q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 90) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.strokeStyle = 'rgba(124,58,237,' + (0.08 * (1 - d / 90)) + ')'; ctx.lineWidth = .5; ctx.stroke(); }
+          }
+        }
+        if (!introDone) requestAnimationFrame(frame);
+      }
+      frame();
+    }
+    window.startParticles = startParticles;
+    window.runIntro = function runIntro() {
+      const wrap = document.getElementById('ichars');
+      'MODHUB'.split('').forEach((ch, i) => {
+        const s = document.createElement('span');
+        s.className = 'ichar' + (i >= 3 ? ' accent' : '');
+        s.textContent = ch;
+        wrap.appendChild(s);
+        setTimeout(() => s.classList.add('vis'), 460 + i * 75);
+      });
+      const dot = document.createElement('span');
+      dot.className = 'ichar accent'; dot.textContent = '.'; wrap.appendChild(dot);
+      setTimeout(() => dot.classList.add('vis'), 460 + 6 * 75);
+      setTimeout(() => document.getElementById('ilogo').classList.add('show'), 80);
+      setTimeout(() => document.getElementById('intro-sub').classList.add('show'), 900);
+      setTimeout(() => {
+        const bw = document.getElementById('ibar-wrap');
+        bw.classList.add('show');
+        setTimeout(() => document.getElementById('ibar').style.width = '100%', 40);
+      }, 1050);
+      setTimeout(() => {
+        introDone = true;
+        const ov = document.getElementById('intro');
+        ov.classList.add('exit');
+        setTimeout(() => { ov.style.display = 'none'; revealHome(); }, 660);
+      }, 2900);
+    }
+    function pageTransition(cb) {
+      const pt = document.getElementById('ptrans');
+      pt.classList.remove('out'); pt.classList.add('in');
+      setTimeout(() => {
+        cb();
+        setTimeout(() => {
+          pt.classList.remove('in'); pt.classList.add('out');
+          setTimeout(() => pt.classList.remove('out'), 380);
+        }, 80);
+      }, 360);
+    }
+    function revealHome() {
+      document.getElementById('main-nav').classList.add('vis');
+      setTimeout(() => document.getElementById('hero-badge').classList.add('show'), 80);
+      const te = document.getElementById('hero-title');
+      te.innerHTML = '';
+      [['Unlock'], ['The', 'Next', 'Level.']].forEach((line, li) => {
+        const div = document.createElement('div');
+        line.forEach((w, wi) => {
+          const sp = document.createElement('span');
+          sp.className = 'hw' + (w === 'Level.' ? ' gr' : '');
+          sp.textContent = w + ' ';
+          div.appendChild(sp);
+          setTimeout(() => sp.classList.add('show'), 140 + (li * 2 + wi) * 85);
+        });
+        te.appendChild(div);
+      });
+      setTimeout(() => document.getElementById('hero-desc').classList.add('show'), 300);
+      document.querySelectorAll('.stat').forEach((s, i) => setTimeout(() => s.classList.add('show'), 380 + i * 70));
+      renderSkeletons();
+      setTimeout(() => {
+        renderCats(); renderGrid(apps);
+        setTimeout(() => document.getElementById('footer').classList.add('show'), 800);
+      }, 550);
+      initScrollReveal();
+    }
+    function renderSkeletons() {
+      document.getElementById('main-grid').innerHTML = Array(12).fill(0).map(() => `
+    <div class="skel"><div class="skel-img"></div><div class="skel-body"><div class="skel-ln"></div><div class="skel-sm"></div></div></div>
+  `).join('');
+    }
+    function renderCats() {
+      document.getElementById('cats-wrap').innerHTML =
+        ['All', ...new Set(apps.map(a => a.cat))].map(c =>
+          `<button class="cat-btn${c === activeCat ? ' active' : ''}" onclick="filterCat('${c}')">${c}</button>`
+        ).join('');
+    }
+    function filterCat(cat) {
+      activeCat = cat; renderCats();
+      document.getElementById('sec-label').textContent = cat === 'All' ? 'All Apps' : cat;
+      renderGrid(cat === 'All' ? apps : apps.filter(a => a.cat === cat));
+    }
+    function renderGrid(data) {
+      const g = document.getElementById('main-grid');
+      if (!data.length) { g.innerHTML = `<div class="empty"><i class="fas fa-search"></i><p>No mods found</p></div>`; return; }
+      g.innerHTML = data.map(a => `
+    <div class="card" onclick="tapCard(event,${a.id})">
+      <div class="cglow"></div>
+      <div class="card-img-wrap"><img class="card-img" src="${a.img}" alt="${a.name}" loading="lazy" onerror="this.style.background='var(--bg3)'"></div>
+      <div class="card-body">
+        <div class="card-cat">${a.cat}</div>
+        <div class="card-name">${a.name}</div>
+        <div class="card-meta"><span class="card-badge"><i class="fas fa-check-circle"></i> MOD</span></div>
+      </div>
+    </div>
+  `).join('');
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.card').forEach((el, i) => setTimeout(() => el.classList.add('vis'), i * 36));
+      });
+    }
+    function tapCard(e, id) {
+      const card = e.currentTarget;
+      const rect = card.getBoundingClientRect();
+      const sz = Math.max(rect.width, rect.height) * 1.6;
+      const rip = document.createElement('span');
+      rip.className = 'ripple';
+      Object.assign(rip.style, { width: sz + 'px', height: sz + 'px', left: (e.clientX - rect.left - sz / 2) + 'px', top: (e.clientY - rect.top - sz / 2) + 'px' });
+      card.appendChild(rip);
+      setTimeout(() => rip.remove(), 700);
+      setTimeout(() => openApp(id), 110);
+    }
+    function openApp(id) {
+      const a = apps.find(x => x.id === id); if (!a) return;
+      pageTransition(() => {
+        document.getElementById('home-view').style.display = 'none';
+        document.getElementById('app-view').style.display = 'block';
+        window.scrollTo(0, 0);
+        document.getElementById('detail-content').innerHTML = `
+      <div class="dtop" id="dt">
+        <img class="detail-img" src="${a.img}" alt="${a.name}" onerror="this.style.background='var(--bg3)'">
+        <div class="dmeta">
+          <div class="dname">${a.name}</div>
+          <div><span class="dcat">${a.cat}</span></div>
+          <div class="dtags">
+            <span class="tag g"><i class="fas fa-check-circle" style="margin-right:3px"></i>MOD APK</span>
+            <span class="tag">Ad-Free</span>
+            <span class="tag">Unlocked</span>
+          </div>
+        </div>
+      </div>
+      <div class="dabout" id="da">
+        <div class="dabout-label"><i class="fas fa-info-circle" style="margin-right:5px"></i>About this mod</div>
+        <div class="ddesc">${a.desc}</div>
+      </div>
+      <div class="dfeats" id="df">
+        <div class="feat"><i class="fas fa-ban"></i><span>Zero Ads</span></div>
+        <div class="feat"><i class="fas fa-unlock"></i><span>Pro Unlocked</span></div>
+        <div class="feat"><i class="fas fa-download"></i><span>Free Download</span></div>
+        <div class="feat"><i class="fas fa-shield-alt"></i><span>Safe &amp; Tested</span></div>
+      </div>
+      <button class="dl-btn" id="db" onclick="window.open('${a.apk}','_blank')">
+        <i class="fas fa-download"></i> Download APK
+      </button>
+    `;
+        setTimeout(() => document.getElementById('dt').classList.add('show'), 70);
+        setTimeout(() => document.getElementById('da').classList.add('show'), 150);
+        setTimeout(() => document.getElementById('df').classList.add('show'), 220);
+        setTimeout(() => document.getElementById('db').classList.add('show'), 290);
+      });
+    }
+    function goHome() {
+      pageTransition(() => {
+        document.getElementById('app-view').style.display = 'none';
+        document.getElementById('home-view').style.display = 'block';
+        window.scrollTo(0, 0);
+        document.querySelectorAll('.card').forEach(el => { el.classList.remove('vis'); el.style.transition = 'none'; });
+        requestAnimationFrame(() => {
+          document.querySelectorAll('.card').forEach((el, i) => { el.style.transition = ''; setTimeout(() => el.classList.add('vis'), i * 28); });
+        });
+      });
+    }
+    function openModal() { document.getElementById('modal-contact').classList.add('open'); }
+    function closeModal() { document.getElementById('modal-contact').classList.remove('open'); }
+    document.getElementById('modal-contact').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+    document.getElementById('search-input').addEventListener('input', function () {
+      const q = this.value.toLowerCase().trim();
+      const f = q ? apps.filter(a => a.name.toLowerCase().includes(q) || a.cat.toLowerCase().includes(q)) : apps;
+      activeCat = 'All'; renderCats();
+      document.getElementById('sec-label').textContent = q ? `Results for "${this.value}"` : 'All Apps';
+      renderGrid(f);
+    });
+    function initScrollReveal() {
+      const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); }), { threshold: 0.1 });
+      document.querySelectorAll('.scrollrev').forEach(el => io.observe(el));
+    }
+  </script>
+</body>
+</html>
